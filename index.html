@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#7ec8f7">
+<title>حفلة الحيوانات</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='55' r='40' fill='%23f2f0f7'/><ellipse cx='35' cy='18' rx='10' ry='20' fill='%23f2f0f7'/><ellipse cx='65' cy='18' rx='10' ry='20' fill='%23f2f0f7'/><circle cx='38' cy='50' r='5' fill='%232d2a32'/><circle cx='62' cy='50' r='5' fill='%232d2a32'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div id="sun"></div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div class="hud-pill" id="scorePill"><span class="hud-ico">⭐</span><span id="score">0</span></div>
+  <div class="hud-mid">
+    <div id="comboWrap" class="hidden"><div id="comboFill"></div><span id="comboTxt">×2</span></div>
+    <div id="progressWrap"><div id="progressFill"></div><span id="levelBadge">1</span></div>
+  </div>
+  <button class="hud-btn" id="muteBtn" aria-label="sound">🔊</button>
+</div>
+
+<!-- Play field -->
+<div id="field" class="hidden"><div id="holes"></div></div>
+
+<canvas id="fx"></canvas>
+<div id="vignette"></div>
+<div id="frenzyBanner" class="hidden">🌟</div>
+
+<!-- Start screen -->
+<div id="startScreen" class="overlay">
+  <div class="peek-row" id="peekRow"></div>
+  <h1 id="title">حفلة الحيوانات</h1>
+  <div id="bestRow" class="hidden"><span class="trophy">🏆</span><span id="bestScore">0</span></div>
+  <button id="playBtn" aria-label="play"><span id="playIco">▶</span></button>
+  <div id="startHint" aria-hidden="true">
+    <span class="hint-ico" id="hintOk"></span><span class="hint-x">✔</span>
+    <span class="hint-gap"></span>
+    <span class="hint-ico" id="hintNo"></span><span class="hint-x bad">✖</span>
+  </div>
+  <button class="hud-btn corner" id="muteBtn2" aria-label="sound">🔊</button>
+</div>
+
+<!-- Level intro -->
+<div id="levelIntro" class="overlay hidden">
+  <div id="introLevelNum">1</div>
+  <div id="introTarget"></div>
+  <button id="introGo" class="go-btn" aria-label="go">▶</button>
+</div>
+
+<!-- Level complete -->
+<div id="levelDone" class="overlay hidden">
+  <div id="doneStars"><span class="dstar">★</span><span class="dstar">★</span><span class="dstar">★</span></div>
+  <div id="doneTitle"></div>
+  <div id="doneScore">0</div>
+  <div id="newBest" class="hidden">🏆</div>
+  <div class="done-btns">
+    <button id="replayBtn" class="go-btn small" aria-label="replay">↻</button>
+    <button id="nextBtn" class="go-btn" aria-label="next">▶</button>
+  </div>
+</div>
+
+<script src="animals.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

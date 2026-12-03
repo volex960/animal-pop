@@ -8,10 +8,12 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='55' r='40' fill='%23f2f0f7'/><ellipse cx='35' cy='18' rx='10' ry='20' fill='%23f2f0f7'/><ellipse cx='65' cy='18' rx='10' ry='20' fill='%23f2f0f7'/><circle cx='38' cy='50' r='5' fill='%232d2a32'/><circle cx='62' cy='50' r='5' fill='%232d2a32'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="t-meadow">
 <div id="sky">
   <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
   <div id="sun"></div>
+  <div id="moon"></div>
+  <div id="stars"></div>
 </div>
 
 <!-- HUD -->
@@ -25,7 +27,12 @@
 </div>
 
 <!-- Play field -->
-<div id="field" class="hidden"><div id="holes"></div><div id="street" class="hidden"></div></div>
+<div id="field" class="hidden">
+  <div id="decor"></div>
+  <div id="holes"></div>
+  <div id="stage"></div>
+  <div id="waterline" class="hidden"></div>
+</div>
 
 <canvas id="fx"></canvas>
 <div id="vignette"></div>
@@ -67,5 +74,6 @@
 
 <script src="animals.js"></script>
 <script src="game.js"></script>
+<script src="levels.js"></script>
 </body>
 </html>

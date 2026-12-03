@@ -131,3 +131,75 @@ body.shake { animation:shake .3s linear; }
 .float-pts.bad { color:#ff6b6b; text-shadow:0 2px 0 #7a1010; }
 @keyframes floatUp { from { opacity:1; transform:translateY(0) scale(1);} to { opacity:0; transform:translateY(-90px) scale(1.3);} }
 @media (max-height:480px) { #field { top:16%; } #title { font-size:7vmin; } }
+
+/* ---------- street world ---------- */
+body.street #sky { background:linear-gradient(#ff9a5c 0%, #ffc27a 30%, #ffe0a8 60%, #6f7480 100%); }
+body.street #sun { background:radial-gradient(circle at 35% 35%, #fff, #ffe6a0 70%); box-shadow:0 0 50px 16px rgba(255,200,120,.6); }
+body.street .cloud { opacity:.55; }
+#street { position:absolute; inset:0; background:#4a4e59; border-top:1.2vmin solid #9aa0ab; touch-action:none; }
+#street::before { content:''; position:absolute; left:0; right:0; bottom:100%; height:14vmin; margin-bottom:1.2vmin; pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100' preserveAspectRatio='none'><g fill='%2339384a'><rect x='0' y='38' width='40' height='62'/><rect x='46' y='12' width='34' height='88'/><rect x='86' y='50' width='50' height='50'/><rect x='142' y='24' width='38' height='76'/><rect x='186' y='44' width='54' height='56'/></g><g fill='%23ffd86b'><rect x='8' y='48' width='7' height='9'/><rect x='24' y='48' width='7' height='9'/><rect x='8' y='68' width='7' height='9'/><rect x='54' y='22' width='7' height='9'/><rect x='66' y='40' width='7' height='9'/><rect x='54' y='60' width='7' height='9'/><rect x='96' y='60' width='7' height='9'/><rect x='116' y='72' width='7' height='9'/><rect x='150' y='34' width='7' height='9'/><rect x='164' y='56' width='7' height='9'/><rect x='196' y='54' width='7' height='9'/><rect x='218' y='70' width='7' height='9'/></g></svg>") repeat-x bottom/ 60vmin 100%; }
+.lane { position:absolute; left:0; right:0; border-bottom:.7vmin dashed rgba(255,255,255,.5); }
+.lane:last-child { border-bottom:none; }
+.runner { position:absolute; left:0; top:0; will-change:transform; z-index:2; touch-action:none; cursor:pointer; }
+.runner::after { content:''; position:absolute; inset:-14%; }
+.runner .spr { position:absolute; inset:0; animation:runBob .22s ease-in-out infinite alternate; filter:drop-shadow(0 5px 3px rgba(0,0,0,.35)); }
+.runner .spr svg { width:100%; height:100%; display:block; }
+.runner.dog { z-index:4; }
+.runner.second { z-index:3; }
+.runner.dog .spr { animation-duration:.18s; }
+.runner.dog.hot .spr { filter:drop-shadow(0 0 12px #ff2d2d) drop-shadow(0 0 4px #ff2d2d); }
+.runner.dog:not(.hot) .spr { filter:drop-shadow(0 0 7px rgba(255,80,60,.75)) drop-shadow(0 4px 3px rgba(0,0,0,.3)); }
+.runner.cat { z-index:2; }
+.runner.gcat .spr { filter:drop-shadow(0 0 14px #ffd93b); }
+.runner.star .spr { filter:drop-shadow(0 0 14px #ff9ff3); }
+.starTag { position:absolute; top:-26%; left:0; right:0; text-align:center; font-size:7vmin; line-height:1; font-style:normal; }
+.runner.danger .spr { filter:drop-shadow(0 0 10px rgba(255,60,60,.8)); }
+.runner .leg { position:absolute; bottom:-4%; width:20%; height:11%; border-radius:50%; background:#2d2a32; opacity:.55; animation:legs .18s linear infinite alternate; }
+.runner .l1 { left:26%; } .runner .l2 { right:26%; animation-direction:alternate-reverse; }
+.runner.danger .leg { display:none; }
+@keyframes legs { from { transform:translateX(-30%) scaleX(1.3);} to { transform:translateX(30%) scaleX(.8);} }
+@keyframes runBob { from { transform:translateY(2%) rotate(-3deg);} to { transform:translateY(-7%) rotate(3deg);} }
+.runner.bonk .spr { animation:bonkFly .55s ease-out forwards; }
+@keyframes bonkFly { 0% { transform:scale(1.2);} 100% { transform:translateY(-90%) rotate(560deg) scale(.4); opacity:0;} }
+.runner.scared .spr { animation-duration:.08s; }
+.runner.caught .spr { animation:caughtUp .6s ease-in forwards; }
+@keyframes caughtUp { 0% { transform:scale(1.2) rotate(-12deg);} 100% { transform:translateY(-70%) scale(.3); opacity:0;} }
+.runner.gotit .spr { animation:gotIt .5s ease-in forwards; }
+@keyframes gotIt { 100% { transform:scale(1.4); opacity:0; } }
+.runner.safe .spr { animation-duration:.14s; }
+.runner.leave { opacity:0; transition:opacity .4s; }
+#introPrev { display:flex; align-items:center; gap:3vmin; height:0; }
+#levelIntro.street-intro #introPrev { height:18vmin; }
+#introPrev .pv { width:16vmin; height:16vmin; animation:peek 1.2s ease-in-out infinite; }
+#introPrev .pv svg { width:100%; height:100%; filter:drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+.pv-arrow { font-size:9vmin; }
+body.street .tuft { display:none; }
+
+#introPrev { height:18vmin !important; }
+.pv.silh svg { filter:brightness(0) drop-shadow(0 0 4px #ffe97a) !important; }
+/* sky world */
+body.sky #sky { background:linear-gradient(#3aa0f0 0%, #8fd6ff 60%, #d8f3ff 100%); }
+body.sky .tuft { display:none; }
+#street.w-sky { background:transparent; border-top:none; }
+#street.w-sky::before { display:none; }
+.balloon { position:absolute; left:0; top:0; will-change:transform; z-index:2; touch-action:none; cursor:pointer; filter:drop-shadow(0 6px 4px rgba(0,0,0,.18)); }
+.balloon::after { content:''; position:absolute; inset:-8%; }
+.balloon svg { width:100%; height:100%; display:block; overflow:visible; }
+.balloon.golden { filter:drop-shadow(0 0 14px #ffd93b); }
+.balloon.star { filter:drop-shadow(0 0 14px #ff9ff3); }
+.balloon.danger { filter:drop-shadow(0 0 12px rgba(255,50,50,.9)); }
+.balloon.bpop { transition:transform .2s ease-out, opacity .2s ease-out; opacity:0; }
+.balloon.bpop svg { animation:bpop .22s ease-out forwards; }
+@keyframes bpop { to { transform:scale(1.7); opacity:0; } }
+body.sky .cloud { opacity:1; }
+/* night world */
+body.night #sky { background:linear-gradient(#0b1030 0%, #1c2a5e 55%, #26406e 100%); }
+body.night #sun { background:radial-gradient(circle at 35% 35%, #fffdf0, #f3efc8 70%); box-shadow:0 0 50px 14px rgba(255,255,220,.4); animation:none; }
+body.night .cloud { opacity:.12; }
+body.night .tuft { opacity:.3; }
+body.night .hole .grass { background:linear-gradient(#2d6a4f,#1b4332); }
+body.night .hole .pit { background:radial-gradient(ellipse at 50% 40%, #151018 0%, #2a1e12 70%, #3a2a18 100%); }
+.animal.sil svg { filter:brightness(0) drop-shadow(0 0 5px #ffe97a); }
+.animal svg { transition:filter .18s; }
+body.night #levelBadge { border-color:#ffe97a; }

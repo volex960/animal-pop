@@ -92,6 +92,9 @@
     .replaceAll('#ffc2d4', '#ffb347').replaceAll('#ff8fab', '#ff9f1a')
     .replace('</svg>', `<g fill="#fff"><path d="M 80 30 l 2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z"/><path d="M 18 44 l 1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 Z"/></g></svg>`);
 
-  window.ANIMALS = { bunny, cat, dog, fox, panda, pig, porcupine, golden };
+  const dogChase = dog.replace('</svg>', `<path d="M 28 41 L 45 49 M 72 41 L 55 49" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/><path d="M 40 70 Q 50 80 60 70 L 58 76 Q 50 84 42 76 Z" fill="#fff" opacity=".0"/></svg>`);
+  const catScared = cat.replace('</svg>', `<circle cx="38" cy="52" r="8.5" fill="#fff"/><circle cx="62" cy="52" r="8.5" fill="#fff"/><circle cx="39" cy="53" r="3.6" fill="#2d2a32"/><circle cx="61" cy="53" r="3.6" fill="#2d2a32"/><ellipse cx="50" cy="74" rx="4" ry="5" fill="#a8324a"/><path d="M 80 28 q 5 8 0 12 q -5 -4 0 -12 Z" fill="#6ec6ff"/></svg>`);
+  const catGold = catScared.replaceAll('#f5a142', '#ffd93b').replaceAll('#d97c1e', '#f0a81a');
+  window.ANIMALS = { dogChase, catScared, catGold, bunny, cat, dog, fox, panda, pig, porcupine, golden };
   window.NORMAL_ANIMALS = ['bunny', 'cat', 'dog', 'fox', 'panda', 'pig'];
 })();
